@@ -1,0 +1,328 @@
+{
+  "type": "FeatureCollection",
+  "name": "Augusta Bagiennorum provisional site and cropland patches",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.8544363,
+              44.5594962
+            ],
+            [
+              7.8543307,
+              44.5593952
+            ],
+            [
+              7.8543629,
+              44.5593247
+            ],
+            [
+              7.8542981,
+              44.5591492
+            ],
+            [
+              7.8542395,
+              44.5588989
+            ],
+            [
+              7.8547512,
+              44.5586242
+            ],
+            [
+              7.8550143,
+              44.5587894
+            ],
+            [
+              7.8551409,
+              44.5588848
+            ],
+            [
+              7.8552276,
+              44.5589738
+            ],
+            [
+              7.8553098,
+              44.5590765
+            ],
+            [
+              7.8553656,
+              44.5591796
+            ],
+            [
+              7.8554027,
+              44.5592695
+            ],
+            [
+              7.8554222,
+              44.5593759
+            ],
+            [
+              7.8551952,
+              44.5594958
+            ],
+            [
+              7.8550106,
+              44.5595855
+            ],
+            [
+              7.8547774,
+              44.5596817
+            ],
+            [
+              7.8544363,
+              44.5594962
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "patch_id": "site",
+        "patch_type": "archaeological site",
+        "name": "Augusta Bagiennorum",
+        "source": "OpenStreetMap way 231034663",
+        "osm_way_id": 231034663,
+        "osm_version": 4,
+        "osm_timestamp": "2026-05-29T11:43:45Z",
+        "status": "provisional"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.863093372219699,
+              44.56573963182284
+            ],
+            [
+              7.863075838018177,
+              44.566639715665836
+            ],
+            [
+              7.861816754241864,
+              44.56662717372788
+            ],
+            [
+              7.861834307851378,
+              44.56572709027632
+            ],
+            [
+              7.863093372219699,
+              44.56573963182284
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "patch_id": "cropland_1",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 988.39,
+        "bearing_from_site_deg": 38.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.875892079033158,
+              44.555063219726605
+            ],
+            [
+              7.875874748647067,
+              44.55596330923355
+            ],
+            [
+              7.87461588954866,
+              44.555950910714174
+            ],
+            [
+              7.874633239332321,
+              44.5550508215942
+            ],
+            [
+              7.875892079033158,
+              44.555063219726605
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "patch_id": "cropland_2",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 1674.45,
+        "bearing_from_site_deg": 104.8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.867202458504209,
+              44.54867552982798
+            ],
+            [
+              7.867184998055026,
+              44.549575617652
+            ],
+            [
+              7.86592628041947,
+              44.549563124756745
+            ],
+            [
+              7.865943760259552,
+              44.54866303732263
+            ],
+            [
+              7.867202458504209,
+              44.54867552982798
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "patch_id": "cropland_3",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 1455.51,
+        "bearing_from_site_deg": 140.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.844439146582087,
+              44.55384902505791
+            ],
+            [
+              7.844421332104139,
+              44.554749104908744
+            ],
+            [
+              7.84316251296755,
+              44.55473635998664
+            ],
+            [
+              7.843180346840995,
+              44.55383628053359
+            ],
+            [
+              7.844439146582087,
+              44.55384902505791
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "patch_id": "cropland_4",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 1028.05,
+        "bearing_from_site_deg": 239.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.843037652488702,
+              44.56103691201155
+            ],
+            [
+              7.84301981193905,
+              44.56193699027992
+            ],
+            [
+              7.841760838440573,
+              44.56192422830039
+            ],
+            [
+              7.841778698392932,
+              44.56102415043034
+            ],
+            [
+              7.843037652488702,
+              44.56103691201155
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "patch_id": "cropland_5",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 1018.17,
+        "bearing_from_site_deg": 285.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.849225961803342,
+              44.56650099110275
+            ],
+            [
+              7.849208213286014,
+              44.56740107046801
+            ],
+            [
+              7.847949119186203,
+              44.56738837548525
+            ],
+            [
+              7.847966887111921,
+              44.56648829651621
+            ],
+            [
+              7.849225961803342,
+              44.56650099110275
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "patch_id": "cropland_6",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 995.15,
+        "bearing_from_site_deg": 331.1
+      }
+    }
+  ]
+}

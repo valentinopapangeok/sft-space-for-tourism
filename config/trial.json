@@ -1,0 +1,45 @@
+{
+  "site": {
+    "name": "Augusta Bagiennorum",
+    "osm_way_id": 231034663,
+    "outline_status": "provisional"
+  },
+  "grid": {
+    "crs": "EPSG:32632",
+    "resolution_m": 20,
+    "width": 203,
+    "height": 203,
+    "centering": "nearest 20 m pixel center to projected OSM polygon centroid; upper-left origin snapped to a 20 m grid"
+  },
+  "sentinel1": {
+    "product_uuid": "d12f3501-a6d0-4be4-ac3d-96757e4c288e",
+    "platform": "Sentinel-1D",
+    "mode": "IW",
+    "product_type": "GRDH",
+    "polarizations": ["VV", "VH"],
+    "acquired_utc": "2026-05-12T17:22:10.615160Z",
+    "rtc": "gamma-nought",
+    "sarsen_version": "0.9.6",
+    "gamma_method": "gamma_nearest"
+  },
+  "sentinel2": {
+    "acquired_utc": "2026-05-12T10:20:41.024000Z",
+    "processing_level": "L2A",
+    "product_uuid": "a5ac8b9e-80c9-477d-96af-6a6dddc8c45b",
+    "tile": "T32TMQ",
+    "bands_20m": ["B02", "B03", "B04", "B8A", "SCL"]
+  },
+  "dem": {
+    "provider": "NASA SRTM",
+    "tile": "N44E007",
+    "resolution": "1 arc-second",
+    "vertical_datum": "EGM96",
+    "geoid_grid": "OSGeo PROJ us_nga_egm96_15.tif"
+  },
+  "controls": {
+    "count": 6,
+    "land_cover_source": "ESA WorldCover 2021 v200",
+    "class_value": 40,
+    "status": "provisional"
+  }
+}

@@ -1,0 +1,24 @@
+# Credentials and local environment
+.env
+.env.*
+.cdsapirc
+input-availability-config.json
+privatekey.key
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw scenes, DEMs, caches and temporary work
+data/raw/
+data/tmp/
+*.SAFE/
+*.zip
+*.partial
+
+# Local GIS sidecars and generated logs
+*.aux.xml
+*.ovr
+*.log

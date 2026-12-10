@@ -1,0 +1,46 @@
+{
+  "crs": "EPSG:32632",
+  "width": 203,
+  "height": 203,
+  "resolution_m": 20,
+  "transform": [
+    407020.0,
+    20.0,
+    0.0,
+    4936640.0,
+    0.0,
+    -20.0
+  ],
+  "center_pixel_center": [
+    409050.0,
+    4934610.0
+  ],
+  "site_centroid_utm": [
+    409051.45926357683,
+    4934619.071256052
+  ],
+  "s2_product_uuid": "a5ac8b9e-80c9-477d-96af-6a6dddc8c45b",
+  "s2_tile": "T32TMQ",
+  "osm_way": {
+    "name": "Augusta Bagiennorum",
+    "source": "OpenStreetMap way 231034663",
+    "osm_way_id": 231034663,
+    "osm_version": 4,
+    "osm_timestamp": "2026-05-29T11:43:45Z",
+    "status": "provisional"
+  },
+  "worldcover": {
+    "version": "2021 v200",
+    "tile": "N42E006",
+    "class": 40,
+    "label": "cropland",
+    "status": "provisional"
+  },
+  "dem": {
+    "source": "NASA SRTMGL1",
+    "tile": "N44E007",
+    "resolution": "1 arc-second",
+    "vertical_datum": "EGM96",
+    "grid": "OSGeo us_nga_egm96_15.tif"
+  }
+}

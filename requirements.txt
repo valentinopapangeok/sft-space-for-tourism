@@ -1,0 +1,11 @@
+# Python-only SAR geocoding and radiometric terrain correction.
+sarsen==0.9.6
+rasterio>=1.3.5
+pyproj>=3.6
+shapely>=2.0
+requests>=2.31
+earthaccess>=0.14
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+Pillow>=10
