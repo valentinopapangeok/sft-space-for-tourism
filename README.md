@@ -11,13 +11,13 @@ This repository contains an exploratory, Python-only Sentinel-1 radiometric terr
 
 The OSM site outline (way 231034663) and six ESA WorldCover cropland control patches are **provisional**. They are exploratory sampling geometries, not surveyed archaeological boundaries or validated agronomic controls.
 
-## First repeat dates
+## Repeat-date time series
 
-Two Sentinel-1D scenes from the same ascending relative orbit 88 pass have been added for May 24 and June 5, 2026. Sentinel-2 references are clear over the patches on May 22 and June 12 respectively; the June reference is seven days after the radar scene. This short time series is exploratory and does not establish an archaeological or crop-detection signal.
+Eight later Sentinel-1D scenes from the same ascending relative orbit 88 pass extend the baseline from May 12 through August 28, 2026. Each is paired with a May–August Sentinel-2 reference screened locally over the seven provisional patches; the June 5 radar scene uses a June 12 optical reference because the closer candidates were cloudy over some patches. The radar and optical data show seasonal variation but do not establish an archaeological or crop-detection signal.
 
-![Three-date VV/VH and Sentinel-2 patch comparison](data/outputs/repeats/2026-06-05/patch_time_series.png)
+![May–August VV/VH and Sentinel-2 patch comparison](data/outputs/repeats/2026-08-28/patch_time_series.png)
 
-See [`docs/repeat_analysis.md`](docs/repeat_analysis.md) for scene provenance, date offsets, local cloud checks, findings, and reproduction commands.
+See [`docs/repeat_analysis.md`](docs/repeat_analysis.md) for scene provenance, date offsets, local cloud checks, simple findings, and chart reproduction instructions.
 
 ## Contents
 
@@ -25,7 +25,7 @@ See [`docs/repeat_analysis.md`](docs/repeat_analysis.md) for scene provenance, d
 - `scripts/prepare_reference.py` fetches the OSM outline and builds the common grid, Sentinel-2 reference crop, and provisional control patches from WorldCover.
 - `scripts/process_rtc.py` calls the Sarsen Python API for VV and VH gamma-nought RTC on the common grid.
 - `scripts/summarize.py` writes patch summaries and a quicklook for the baseline or a configured repeat date.
-- `scripts/fetch_repeat_inputs.py`, `scripts/prepare_repeat_reference.py`, and `scripts/plot_trial_timeseries.py` support repeat acquisitions and multi-date visuals.
+- `scripts/fetch_repeat_inputs.py`, `scripts/prepare_repeat_reference.py`, and `scripts/plot_trial_timeseries.py` support repeat acquisitions and multi-date visuals; the chart script reads existing summaries and crops and does not rerun RTC.
 - `docs/reproduction.md` describes data sources, methods, credential handling, and rerunning the trial.
 - `data/outputs/` contains the compact derived rasters, repeat-date summaries, and visuals. Raw scenes and DEM inputs are excluded by `.gitignore`.
 

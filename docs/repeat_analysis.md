@@ -1,42 +1,51 @@
 # Repeat-date exploratory analysis
 
-This adds two Sentinel-1D repeats to the May 12 baseline while keeping the original OSM way 231034663 and the six WorldCover-based control polygons fixed and provisional. All three Sentinel-1 acquisitions use the same ascending relative orbit 88, dual-pol IW GRDH products, and the same 203 × 203, 20 m EPSG:32632 output grid.
+This analysis compares the May 12 baseline with eight later Sentinel-1D scenes while keeping OSM way 231034663 and the six ESA WorldCover-based control polygons fixed and provisional. All nine Sentinel-1 acquisitions use ascending relative orbit 88, IW GRDH dual-pol VV/VH products, Sarsen 0.9.6 gamma-nought RTC, and the same 203 × 203, 20 m EPSG:32632 grid.
 
 ## Scene pairs
 
-| Sentinel-1 RTC scene | Sentinel-2 reference | Pairing note |
-| --- | --- | --- |
-| May 12, 2026 17:22 UTC, baseline | May 12, 2026 10:20 UTC | Same-day reference; baseline pair. |
-| May 24, 2026 17:22 UTC, UUID `9f905efa-df86-4ce0-add0-18f6fc7c761f` | May 22, 2026 10:17 UTC, UUID `e25feb75-3937-4fa4-a5df-892ec8762027` | Same Sentinel-1D platform and pass; Sentinel-2 is two days earlier and clear over the seven patches. |
-| June 5, 2026 17:22 UTC, UUID `615259e1-fbfa-45be-bb24-c31f488a8eff` | June 12, 2026 10:30 UTC, UUID `efd9515c-e445-424a-80cd-dcbf85ede15b` | Sentinel-2 is seven days later. The closer June 4 and June 7 Sentinel-2 scenes had clouds or cirrus over some patches; June 12 was clear over all seven. |
+| Sentinel-1 scene (UTC) | Sentinel-1 UUID | Sentinel-2 reference (UTC) | Offset |
+| --- | --- | --- | --- |
+| May 12 17:22, baseline | `d12f3501-a6d0-4be4-ac3d-96757e4c288e` | May 12 10:20 | same day |
+| May 24 17:22 | `9f905efa-df86-4ce0-add0-18f6fc7c761f` | May 22 10:17 | 2 days before |
+| June 5 17:22 | `615259e1-fbfa-45be-bb24-c31f488a8eff` | June 12 10:30 | 7 days after |
+| June 17 17:22 | `1caa0c3d-3f12-46e0-a691-24d02f24a731` | June 17 10:25 | same day |
+| July 11 17:22 | `afd1ea60-ed7f-445a-8e30-aa50acac5bb8` | July 11 10:20 | same day |
+| July 23 17:22 | `fe3afefd-cd67-49b6-83eb-e0b0cfe74c6f` | July 24 10:27 | 1 day after |
+| August 4 17:22 | `7a1ea47c-2961-4b0b-aa15-627bc1e143fe` | August 3 10:15 | 1 day before |
+| August 16 17:22 | `f50eaec7-456f-4142-9082-b203ca6178a7` | August 16 10:25 | same day |
+| August 28 17:22 | `7d0b1fa9-2017-4553-9904-1d86454458d8` | August 30 10:20 | 2 days after |
 
-The June 12 Sentinel-2 scene has 13.16% catalog cloud cover across the full scene, but the local SCL pixels over the site and controls are only vegetation or bare soil. This is why the local patch check is used alongside the catalog percentage.
+The June 4 and June 7 Sentinel-2 candidates had clouds or cirrus over some patches, so June 12 was chosen even though it was a week after the June 5 radar acquisition. It has 13.16% catalog cloud cover scene-wide, but local Sentinel-2 scene-classification (SCL) checks show only vegetation or bare-soil classes in the site and six controls. The other selected optical references also have no cloud or shadow classes in those seven patches. Thin-cloud class pixels elsewhere in the crop do not intersect the patches. Cloud screening is local to the sampled polygons; it does not mean every pixel in every crop is cloud-free.
 
-## What the three dates show
+## What the longer series shows
 
-- The site VV median moved from about −10.8 dB to −11.0 dB to −11.7 dB. By June 5, several controls were brighter than the site.
-- The site VH median moved from about −17.5 dB to −17.9 dB to −18.6 dB. Some controls changed by several dB over the same dates.
-- Sentinel-2 conditions varied by patch. The site NDVI decreased across the three references, while C5 changed from mostly bare-soil SCL pixels on May 12 to almost entirely vegetation on May 22 and entirely vegetation on June 12. C1 and C6 also greened by June 12.
+- Site VV moves between roughly −10.4 and −12.8 dB after the baseline; it does not follow one smooth seasonal direction. Site VH reaches its lowest value on August 4 and rises again by late August.
+- Sentinel-2 shows a seasonal change over the site: median NDVI falls from about 0.67 in May to about 0.31 in August, then is about 0.40 on August 30. The controls do not all follow the same pattern. For example, C3 changes from high NDVI in May to low NDVI from July onward, while C1 and C5 remain relatively green through most of summer.
+- The site has 18 sampled pixels at each date; each control has 25. The small, fixed polygons and the visibly different control trajectories mean controls should be read individually, not averaged as one uniform reference.
 
-This is a useful exploratory result: the radar response changes differently across the site and individual controls, and the controls themselves are not one uniform baseline. It does not show that the radar signal identifies archaeology or any specific crop. The polygons are small, provisional, and only three radar dates are available. The Sentinel-2 reference dates are not simultaneous with both later radar scenes.
+In simple terms, we now have same-track radar looks mostly about every 12 days from May to late August, with one 24-day gap between June 17 and July 11, alongside optical views that help describe what the surface looked like. The radar values vary through the season and differ among patches. This is exploratory evidence only: it does not show that Sentinel-1 identifies archaeology, a crop type, or a cause for the observed changes. The OSM boundary and WorldCover controls remain provisional.
 
-## Reproduction
+## Reproduction and outputs
 
-Keep the secure CDSE credential file outside the repository. Raw product assets are stored under ignored `data/raw/`; repeat outputs use separate dated directories and do not overwrite the baseline.
+Keep the secure CDSE credential file outside the repository. Raw product assets are stored under ignored `data/raw/`; repeat outputs use separate dated directories and do not overwrite the baseline. Each repeat directory contains the aligned Sentinel-2 reference and SCL, VV/VH RTC rasters, patch CSV/JSON summaries, quicklook, and a local Sentinel-2 control-screening visual. The final multi-date chart and compact table are in `data/outputs/repeats/2026-08-28/` as `patch_time_series.png` and `patch_time_series.csv`.
+
+For a new date, use its secret-free config in the same stages:
 
 ```bash
-.venv/bin/python scripts/fetch_repeat_inputs.py --config config/repeat_2026-05-24.json --credentials /secure/path/input-availability-config.json
-.venv/bin/python scripts/prepare_repeat_reference.py --config config/repeat_2026-05-24.json
-.venv/bin/python scripts/process_rtc.py --config config/repeat_2026-05-24.json --output-dir data/outputs/repeats/2026-05-24
-.venv/bin/python scripts/summarize.py --config config/repeat_2026-05-24.json --output-dir data/outputs/repeats/2026-05-24
-.venv/bin/python scripts/plot_control_screening.py --config config/repeat_2026-05-24.json
-
-.venv/bin/python scripts/fetch_repeat_inputs.py --config config/repeat_2026-06-05.json --credentials /secure/path/input-availability-config.json
-.venv/bin/python scripts/prepare_repeat_reference.py --config config/repeat_2026-06-05.json
-.venv/bin/python scripts/process_rtc.py --config config/repeat_2026-06-05.json --output-dir data/outputs/repeats/2026-06-05
-.venv/bin/python scripts/summarize.py --config config/repeat_2026-06-05.json --output-dir data/outputs/repeats/2026-06-05
-.venv/bin/python scripts/plot_control_screening.py --config config/repeat_2026-06-05.json
-.venv/bin/python scripts/plot_trial_timeseries.py --repeat-config config/repeat_2026-05-24.json config/repeat_2026-06-05.json
+.venv/bin/python scripts/fetch_repeat_inputs.py --config config/repeat_YYYY-MM-DD.json --credentials /secure/path/input-availability-config.json
+.venv/bin/python scripts/prepare_repeat_reference.py --config config/repeat_YYYY-MM-DD.json
+.venv/bin/python scripts/process_rtc.py --config config/repeat_YYYY-MM-DD.json --output-dir data/outputs/repeats/YYYY-MM-DD
+.venv/bin/python scripts/summarize.py --config config/repeat_YYYY-MM-DD.json --output-dir data/outputs/repeats/YYYY-MM-DD
+.venv/bin/python scripts/plot_control_screening.py --config config/repeat_YYYY-MM-DD.json
 ```
 
-The time-series chart and compact table are written under `data/outputs/repeats/2026-06-05/` as `patch_time_series.png` and `patch_time_series.csv`. Each dated repeat directory also contains aligned Sentinel-2 and RTC rasters, patch summaries, a quicklook, and an SCL/NDVI screening chart.
+To rebuild the current chart, pass the eight repeat configs to `scripts/plot_trial_timeseries.py` in chronological order. It reads the saved summaries and optical crops; it does not rerun RTC:
+
+```bash
+.venv/bin/python scripts/plot_trial_timeseries.py --repeat-config \
+  config/repeat_2026-05-24.json config/repeat_2026-06-05.json \
+  config/repeat_2026-06-17.json config/repeat_2026-07-11.json \
+  config/repeat_2026-07-23.json config/repeat_2026-08-04.json \
+  config/repeat_2026-08-16.json config/repeat_2026-08-28.json
+```

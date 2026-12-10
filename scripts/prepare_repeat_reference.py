@@ -54,7 +54,13 @@ def main() -> int:
         t = grid["transform"]
         transform = Affine(t[1], t[2], t[0], t[4], t[5], t[3])
         root = RAW / s2["product_name"]
-        granule = root / "GRANULE" / s2["granule"] / "IMG_DATA" / "R20m"
+        granule_name = s2.get("granule")
+        if not granule_name:
+            granules = sorted((root / "GRANULE").glob(f"L2A_{s2['tile']}_*"))
+            if len(granules) != 1:
+                raise RuntimeError(f"Expected one Sentinel-2 granule for {s2['tile']}; found {len(granules)}.")
+            granule_name = granules[0].name
+        granule = root / "GRANULE" / granule_name / "IMG_DATA" / "R20m"
         timestamp = s2["product_name"].split("_", 3)[2]
         quantification, offsets = get_scaling(root / "MTD_MSIL2A.xml")
 

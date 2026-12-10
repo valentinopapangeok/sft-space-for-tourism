@@ -48,7 +48,14 @@ def main() -> int:
         s2_jobs = [
             (s2["product_uuid"], s2["product_name"], ("MTD_MSIL2A.xml",), int(metadata["ContentLength"]), s2_root / "MTD_MSIL2A.xml")
         ]
-        prefix = ("GRANULE", s2["granule"], "IMG_DATA", "R20m")
+        granule_name = s2.get("granule")
+        if not granule_name:
+            granules = list_nodes(session, s2["product_uuid"], (s2["product_name"], "GRANULE"))
+            granule = next((node for node in granules if int(node.get("ChildrenNumber", 0)) > 0), None)
+            if granule is None:
+                raise RuntimeError("No Sentinel-2 granule is available in the selected tile product.")
+            granule_name = granule["Name"]
+        prefix = ("GRANULE", granule_name, "IMG_DATA", "R20m")
         nodes = list_nodes(session, s2["product_uuid"], (s2["product_name"], *prefix))
         # Product filenames use the compact sensing time from the product name.
         timestamp = s2["product_name"].split("_", 3)[2]

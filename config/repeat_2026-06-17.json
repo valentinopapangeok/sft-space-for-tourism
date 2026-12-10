@@ -1,0 +1,34 @@
+{
+  "label": "2026-06-17",
+  "sentinel1": {
+    "product_uuid": "1caa0c3d-3f12-46e0-a691-24d02f24a731",
+    "product_name": "S1D_IW_GRDH_1SDV_20260617T172212_20260617T172237_003279_005BC9_4BF0_COG.SAFE",
+    "platform": "Sentinel-1D",
+    "mode": "IW",
+    "product_type": "GRDH dual-pol VV/VH COG",
+    "polarizations": [
+      "VV",
+      "VH"
+    ],
+    "acquired_utc": "2026-06-17T17:22:12.932237Z",
+    "relative_orbit": 88,
+    "orbit_direction": "ASCENDING"
+  },
+  "sentinel2": {
+    "product_uuid": "4c21f553-7848-4e21-86b0-efcae4976aba",
+    "product_name": "S2B_MSIL2A_20260617T102559_N0512_R108_T32TMQ_20260617T142419.SAFE",
+    "tile": "T32TMQ",
+    "acquired_utc": "2026-06-17T10:25:59.024Z",
+    "catalogue_cloud_cover_percent": 11.946334,
+    "bands_20m": [
+      "B02",
+      "B03",
+      "B04",
+      "B8A",
+      "SCL"
+    ]
+  },
+  "grid_source": "data/outputs/grid.json",
+  "patches_source": "data/outputs/site_and_controls.geojson",
+  "source_note": "Same Sentinel-1D ascending relative-orbit 88 pass as the May baseline. Same-day optical reference; local SCL contains no cloud or shadow classes in the seven patches. OSM and WorldCover patches remain provisional."
+}

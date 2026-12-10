@@ -106,7 +106,7 @@ def main() -> int:
 
     labels = ["Site", *(f"C{i}" for i in range(1, 7))]
     times = np.arange(len(records))
-    fig, axes = plt.subplots(2, 2, figsize=(13, 8.6))
+    fig, axes = plt.subplots(2, 2, figsize=(14.5, 9.2))
     panels = [
         (axes[0, 0], "vv", "S1 VV median (dB)"),
         (axes[0, 1], "vh", "S1 VH median (dB)"),
@@ -117,7 +117,10 @@ def main() -> int:
             ax.plot(times, values, marker="o", linewidth=2.8 if patch == "site" else 1.6,
                     markersize=7 if patch == "site" else 5, color=COLORS[patch], label=label)
         ax.set_title(title)
-        ax.set_xticks(times, series_labels)
+        ax.set_xticks(times, [date[5:] for date in series_labels])
+        ax.tick_params(axis="x", labelrotation=40, labelsize=8)
+        for tick in ax.get_xticklabels():
+            tick.set_horizontalalignment("right")
         ax.grid(axis="y", alpha=0.25)
         ax.spines[["top", "right"]].set_visible(False)
 
@@ -127,7 +130,10 @@ def main() -> int:
                 linewidth=2.8 if patch == "site" else 1.6, markersize=7 if patch == "site" else 5,
                 color=COLORS[patch], label=label)
     ax.set_title("S2 median NDVI (green-up indicator)")
-    ax.set_xticks(times, [date[:10] for date in s2_dates])
+    ax.set_xticks(times, [date[5:10] for date in s2_dates])
+    ax.tick_params(axis="x", labelrotation=40, labelsize=8)
+    for tick in ax.get_xticklabels():
+        tick.set_horizontalalignment("right")
     ax.set_ylim(0, 1)
     ax.grid(axis="y", alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
@@ -138,7 +144,10 @@ def main() -> int:
                 linewidth=2.8 if patch == "site" else 1.6, markersize=7 if patch == "site" else 5,
                 color=COLORS[patch], label=label)
     ax.set_title("S2 SCL vegetation share")
-    ax.set_xticks(times, [date[:10] for date in s2_dates])
+    ax.set_xticks(times, [date[5:10] for date in s2_dates])
+    ax.tick_params(axis="x", labelrotation=40, labelsize=8)
+    for tick in ax.get_xticklabels():
+        tick.set_horizontalalignment("right")
     ax.set_ylim(-0.05, 1.05)
     ax.set_ylabel("Fraction of patch pixels")
     ax.grid(axis="y", alpha=0.25)
@@ -147,7 +156,7 @@ def main() -> int:
     handles, legend_labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, legend_labels, loc="lower center", ncol=7, frameon=False, bbox_to_anchor=(0.5, 0.025))
     fig.suptitle("Augusta Bagiennorum exploratory time series\nSentinel-1D ascending relative orbit 88; OSM site and WorldCover controls provisional", fontsize=13, y=0.985)
-    fig.subplots_adjust(left=0.075, right=0.99, top=0.90, bottom=0.14, hspace=0.28, wspace=0.14)
+    fig.subplots_adjust(left=0.075, right=0.99, top=0.90, bottom=0.18, hspace=0.30, wspace=0.14)
     fig.savefig(out_png, dpi=180, bbox_inches="tight")
     plt.close(fig)
     print(f"Wrote {out_png.relative_to(ROOT)} and {out_csv.relative_to(ROOT)}")

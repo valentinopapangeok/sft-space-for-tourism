@@ -1,0 +1,300 @@
+{
+  "site": "Augusta Bagiennorum",
+  "sentinel1_product_uuid": "f50eaec7-456f-4142-9082-b203ca6178a7",
+  "sentinel1_acquired_utc": "2026-08-16T17:22:20.967097Z",
+  "sentinel1_processor": "Sarsen 0.9.6",
+  "rtc": "gamma-nought; linear raster values and dB summary statistics",
+  "sentinel2_product_uuid": "9e5e744e-57f0-4cb6-917b-095d16a1738c",
+  "sentinel2_acquired_utc": "2026-08-16T10:25:59.025Z",
+  "grid": {
+    "crs": "EPSG:32632",
+    "width": 203,
+    "height": 203,
+    "resolution_m": 20,
+    "transform": [
+      407020.0,
+      20.0,
+      0.0,
+      4936640.0,
+      0.0,
+      -20.0
+    ]
+  },
+  "patches_status": "OSM outline and WorldCover cropland controls are provisional",
+  "patch_summaries": [
+    {
+      "patch": {
+        "patch_id": "site",
+        "patch_type": "archaeological site",
+        "name": "Augusta Bagiennorum",
+        "source": "OpenStreetMap way 231034663",
+        "osm_way_id": 231034663,
+        "osm_version": 4,
+        "osm_timestamp": "2026-05-29T11:43:45Z",
+        "status": "provisional"
+      },
+      "statistics": {
+        "VV": {
+          "valid_pixels": 18,
+          "mean_linear": 0.07535556331276894,
+          "median_linear": 0.06299823522567749,
+          "std_linear": 0.0587188375389213,
+          "p25_linear": 0.049412078224122524,
+          "p75_linear": 0.09310121648013592,
+          "mean_db": -12.292719641907281,
+          "median_db": -12.031144423909826,
+          "std_db": 3.2661701511919707,
+          "p25_db": -13.064608365979783,
+          "p75_db": -10.310446884058024
+        },
+        "VH": {
+          "valid_pixels": 18,
+          "mean_linear": 0.020558869013459317,
+          "median_linear": 0.013958771713078022,
+          "std_linear": 0.019392016133562846,
+          "p25_linear": 0.008103724801912904,
+          "p75_linear": 0.02984603075310588,
+          "mean_db": -18.344905791762862,
+          "median_db": -18.55255922774389,
+          "std_db": 3.572223915777864,
+          "p25_db": -20.91496910514202,
+          "p75_db": -15.438639433191783
+        }
+      }
+    },
+    {
+      "patch": {
+        "patch_id": "cropland_1",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 988.39,
+        "bearing_from_site_deg": 38.7
+      },
+      "statistics": {
+        "VV": {
+          "valid_pixels": 25,
+          "mean_linear": 0.08093571379780769,
+          "median_linear": 0.07515883445739746,
+          "std_linear": 0.029507124104108242,
+          "p25_linear": 0.06273631006479263,
+          "p75_linear": 0.10568110644817352,
+          "mean_db": -11.196618454201685,
+          "median_db": -11.240199634390693,
+          "std_db": 1.6031567202716184,
+          "p25_db": -12.024810286032967,
+          "p75_db": -9.76002648442159
+        },
+        "VH": {
+          "valid_pixels": 25,
+          "mean_linear": 0.0275399861112237,
+          "median_linear": 0.023809609934687614,
+          "std_linear": 0.014741847170695646,
+          "p25_linear": 0.016309918835759163,
+          "p75_linear": 0.03544202446937561,
+          "mean_db": -16.16314722555829,
+          "median_db": -16.232477194460394,
+          "std_db": 2.2304342307893763,
+          "p25_db": -17.8754820016571,
+          "p75_db": -14.504814789190876
+        }
+      }
+    },
+    {
+      "patch": {
+        "patch_id": "cropland_2",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 1674.45,
+        "bearing_from_site_deg": 104.8
+      },
+      "statistics": {
+        "VV": {
+          "valid_pixels": 25,
+          "mean_linear": 0.05235150624066591,
+          "median_linear": 0.04552224278450012,
+          "std_linear": 0.03358333797233715,
+          "p25_linear": 0.025440439581871033,
+          "p75_linear": 0.06678028404712677,
+          "mean_db": -13.63599479753146,
+          "median_db": -13.417763493164577,
+          "std_db": 2.7664764309277174,
+          "p25_db": -15.94475388843923,
+          "p75_db": -11.753517380244244
+        },
+        "VH": {
+          "valid_pixels": 25,
+          "mean_linear": 0.019813840584829448,
+          "median_linear": 0.01398242637515068,
+          "std_linear": 0.01650170212429688,
+          "p25_linear": 0.008093505166471004,
+          "p75_linear": 0.025432497262954712,
+          "mean_db": -18.173275489059296,
+          "median_db": -18.544174587831918,
+          "std_db": 3.159563715773831,
+          "p25_db": -20.918633517161997,
+          "p75_db": -15.94610993568982
+        }
+      }
+    },
+    {
+      "patch": {
+        "patch_id": "cropland_3",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 1455.51,
+        "bearing_from_site_deg": 140.9
+      },
+      "statistics": {
+        "VV": {
+          "valid_pixels": 25,
+          "mean_linear": 0.028486518040299415,
+          "median_linear": 0.021925872191786766,
+          "std_linear": 0.02494926109467073,
+          "p25_linear": 0.013123787939548492,
+          "p75_linear": 0.033312782645225525,
+          "mean_db": -16.474070346788523,
+          "median_db": -16.59043121768256,
+          "std_db": 2.8405257841013674,
+          "p25_db": -18.819407957675494,
+          "p75_db": -14.773890888041057
+        },
+        "VH": {
+          "valid_pixels": 25,
+          "mean_linear": 0.0047203240217641,
+          "median_linear": 0.00386077631264925,
+          "std_linear": 0.002756317882985756,
+          "p25_linear": 0.0027484174352139235,
+          "p75_linear": 0.006131445523351431,
+          "mean_db": -23.97854249113602,
+          "median_db": -24.133253599911534,
+          "std_db": 2.617607808464703,
+          "p25_db": -25.609173050761225,
+          "p75_db": -22.12437126002388
+        }
+      }
+    },
+    {
+      "patch": {
+        "patch_id": "cropland_4",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 1028.05,
+        "bearing_from_site_deg": 239.0
+      },
+      "statistics": {
+        "VV": {
+          "valid_pixels": 25,
+          "mean_linear": 0.09574221514165401,
+          "median_linear": 0.08518093824386597,
+          "std_linear": 0.0695985995020301,
+          "p25_linear": 0.04981331154704094,
+          "p75_linear": 0.11811477690935135,
+          "mean_db": -11.229295222701932,
+          "median_db": -10.696575806054309,
+          "std_db": 3.266426430280551,
+          "p25_db": -13.026545857761356,
+          "p75_db": -9.276957659873554
+        },
+        "VH": {
+          "valid_pixels": 25,
+          "mean_linear": 0.021656459169462322,
+          "median_linear": 0.01916654407978058,
+          "std_linear": 0.013452103960481583,
+          "p25_linear": 0.013107073493301868,
+          "p75_linear": 0.026899298653006554,
+          "mean_db": -17.492640593968233,
+          "median_db": -17.174561877158634,
+          "std_db": 2.9417725461810655,
+          "p25_db": -18.82494265410475,
+          "p75_db": -15.702590432355077
+        }
+      }
+    },
+    {
+      "patch": {
+        "patch_id": "cropland_5",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 1018.17,
+        "bearing_from_site_deg": 285.4
+      },
+      "statistics": {
+        "VV": {
+          "valid_pixels": 25,
+          "mean_linear": 0.07467113271355628,
+          "median_linear": 0.06450263410806656,
+          "std_linear": 0.028080458805283637,
+          "p25_linear": 0.05359955504536629,
+          "p75_linear": 0.09019438177347183,
+          "mean_db": -11.56630760884485,
+          "median_db": -11.904225496245884,
+          "std_db": 1.6619263428022881,
+          "p25_db": -12.708388155711145,
+          "p75_db": -10.448205139078437
+        },
+        "VH": {
+          "valid_pixels": 25,
+          "mean_linear": 0.024033030420541765,
+          "median_linear": 0.020282074809074402,
+          "std_linear": 0.010522307390909967,
+          "p25_linear": 0.01560885552316904,
+          "p75_linear": 0.03218946233391762,
+          "mean_db": -16.58949043997945,
+          "median_db": -16.92887619750864,
+          "std_db": 1.905635403184256,
+          "p25_db": -18.06628939230597,
+          "p75_db": -14.922862773486461
+        }
+      }
+    },
+    {
+      "patch": {
+        "patch_id": "cropland_6",
+        "patch_type": "cropland control",
+        "source": "ESA WorldCover 2021 v200 class 40",
+        "status": "provisional",
+        "cropland_fraction_20m": 1.0,
+        "distance_from_site_centroid_m": 995.15,
+        "bearing_from_site_deg": 331.1
+      },
+      "statistics": {
+        "VV": {
+          "valid_pixels": 25,
+          "mean_linear": 0.07704654604196548,
+          "median_linear": 0.07412637025117874,
+          "std_linear": 0.03919127925606007,
+          "p25_linear": 0.04134022071957588,
+          "p75_linear": 0.09631433337926865,
+          "mean_db": -11.713664451813735,
+          "median_db": -11.30027265472194,
+          "std_db": 2.3641172766673852,
+          "p25_db": -13.83627208960836,
+          "p75_db": -10.163090769013333
+        },
+        "VH": {
+          "valid_pixels": 25,
+          "mean_linear": 0.020079258047044277,
+          "median_linear": 0.01795835979282856,
+          "std_linear": 0.009994903142535181,
+          "p25_linear": 0.012303555384278297,
+          "p75_linear": 0.023127537220716476,
+          "mean_db": -17.4501244768962,
+          "median_db": -17.45733331669428,
+          "std_db": 2.0633870557110408,
+          "p25_db": -19.09969371434338,
+          "p75_db": -16.358706114316558
+        }
+      }
+    }
+  ]
+}
