@@ -11,14 +11,23 @@ This repository contains an exploratory, Python-only Sentinel-1 radiometric terr
 
 The OSM site outline (way 231034663) and six ESA WorldCover cropland control patches are **provisional**. They are exploratory sampling geometries, not surveyed archaeological boundaries or validated agronomic controls.
 
+## First repeat dates
+
+Two Sentinel-1D scenes from the same ascending relative orbit 88 pass have been added for May 24 and June 5, 2026. Sentinel-2 references are clear over the patches on May 22 and June 12 respectively; the June reference is seven days after the radar scene. This short time series is exploratory and does not establish an archaeological or crop-detection signal.
+
+![Three-date VV/VH and Sentinel-2 patch comparison](data/outputs/repeats/2026-06-05/patch_time_series.png)
+
+See [`docs/repeat_analysis.md`](docs/repeat_analysis.md) for scene provenance, date offsets, local cloud checks, findings, and reproduction commands.
+
 ## Contents
 
 - `scripts/fetch_inputs.py` obtains only the required Sentinel-1 SAFE files and selected Sentinel-2 20 m bands from CDSE.
 - `scripts/prepare_reference.py` fetches the OSM outline and builds the common grid, Sentinel-2 reference crop, and provisional control patches from WorldCover.
 - `scripts/process_rtc.py` calls the Sarsen Python API for VV and VH gamma-nought RTC on the common grid.
-- `scripts/summarize.py` writes patch summaries and a quicklook.
+- `scripts/summarize.py` writes patch summaries and a quicklook for the baseline or a configured repeat date.
+- `scripts/fetch_repeat_inputs.py`, `scripts/prepare_repeat_reference.py`, and `scripts/plot_trial_timeseries.py` support repeat acquisitions and multi-date visuals.
 - `docs/reproduction.md` describes data sources, methods, credential handling, and rerunning the trial.
-- `data/outputs/` contains the compact derived rasters and summaries. Raw scenes and DEM inputs are excluded by `.gitignore`.
+- `data/outputs/` contains the compact derived rasters, repeat-date summaries, and visuals. Raw scenes and DEM inputs are excluded by `.gitignore`.
 
 ## Credentials and data
 
@@ -26,7 +35,7 @@ CDSE and NASA Earthdata credentials are needed only to fetch source data. Provid
 
 ## Reproduce
 
-Use Python 3.11 or newer. From the repository root:
+Use Python 3.11 or newer. From the repository root, the original single-date trial can be reproduced with:
 
 ```bash
 python -m venv .venv

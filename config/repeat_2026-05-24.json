@@ -1,0 +1,26 @@
+{
+  "label": "2026-05-24",
+  "sentinel1": {
+    "product_uuid": "9f905efa-df86-4ce0-add0-18f6fc7c761f",
+    "product_name": "S1D_IW_GRDH_1SDV_20260524T172211_20260524T172236_002929_005039_129C_COG.SAFE",
+    "platform": "Sentinel-1D",
+    "mode": "IW",
+    "product_type": "GRDH dual-pol VV/VH COG",
+    "polarizations": ["VV", "VH"],
+    "acquired_utc": "2026-05-24T17:22:11.383005Z",
+    "relative_orbit": 88,
+    "orbit_direction": "ASCENDING"
+  },
+  "sentinel2": {
+    "product_uuid": "e25feb75-3937-4fa4-a5df-892ec8762027",
+    "product_name": "S2A_MSIL2A_20260522T101701_N0512_R065_T32TMQ_20260522T170405.SAFE",
+    "granule": "L2A_T32TMQ_A057005_20260522T102117",
+    "tile": "T32TMQ",
+    "acquired_utc": "2026-05-22T10:17:01.024Z",
+    "catalogue_cloud_cover_percent": 2.311847,
+    "bands_20m": ["B02", "B03", "B04", "B8A", "SCL"]
+  },
+  "grid_source": "data/outputs/grid.json",
+  "patches_source": "data/outputs/site_and_controls.geojson",
+  "source_note": "Same ascending relative-orbit 88 Sentinel-1D pass as the May 12 baseline; Sentinel-2A acquired two days before the radar scene. OSM and WorldCover patches remain provisional."
+}

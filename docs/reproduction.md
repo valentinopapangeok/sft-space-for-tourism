@@ -33,7 +33,7 @@ Use the supplied CDSE/Earthdata configuration via a file outside the repository 
 
 ## Outputs
 
-`data/outputs/` contains `sentinel1_vv_gamma0_rtc.tif`, `sentinel1_vh_gamma0_rtc.tif`, the four-band `sentinel2_reference_20m.tif`, `sentinel2_scl_20m.tif`, `srtm_egm96_dem_20m.tif`, `site_and_controls.geojson`, `grid.json`, `patch_summary.csv`, `patch_summary.json`, and `quicklook.png`. Raw inputs are not included. Outputs should be regenerated after changing the OSM outline, WorldCover version, scene IDs, DEM grid, or Sarsen options.
+`data/outputs/` contains `sentinel1_vv_gamma0_rtc.tif`, `sentinel1_vh_gamma0_rtc.tif`, the four-band `sentinel2_reference_20m.tif`, `sentinel2_scl_20m.tif`, `srtm_egm96_dem_20m.tif`, `site_and_controls.geojson`, `grid.json`, `patch_summary.csv`, `patch_summary.json`, and `quicklook.png`. Dated repeat products and patch statistics are under `data/outputs/repeats/`; see [repeat analysis](repeat_analysis.md) for their configs, dates, validation, and commands. Raw inputs are not included. Outputs should be regenerated after changing the OSM outline, WorldCover version, scene IDs, DEM grid, or Sarsen options.
 
 ## References
 

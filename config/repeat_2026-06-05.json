@@ -1,0 +1,26 @@
+{
+  "label": "2026-06-05",
+  "sentinel1": {
+    "product_uuid": "615259e1-fbfa-45be-bb24-c31f488a8eff",
+    "product_name": "S1D_IW_GRDH_1SDV_20260605T172212_20260605T172237_003104_005606_E3B8_COG.SAFE",
+    "platform": "Sentinel-1D",
+    "mode": "IW",
+    "product_type": "GRDH dual-pol VV/VH COG",
+    "polarizations": ["VV", "VH"],
+    "acquired_utc": "2026-06-05T17:22:12.118342Z",
+    "relative_orbit": 88,
+    "orbit_direction": "ASCENDING"
+  },
+  "sentinel2": {
+    "product_uuid": "efd9515c-e445-424a-80cd-dcbf85ede15b",
+    "product_name": "S2C_MSIL2A_20260612T103021_N0512_R108_T32TMQ_20260612T154155.SAFE",
+    "granule": "L2A_T32TMQ_A009230_20260612T103150",
+    "tile": "T32TMQ",
+    "acquired_utc": "2026-06-12T10:30:21.025Z",
+    "catalogue_cloud_cover_percent": 13.160409,
+    "bands_20m": ["B02", "B03", "B04", "B8A", "SCL"]
+  },
+  "grid_source": "data/outputs/grid.json",
+  "patches_source": "data/outputs/site_and_controls.geojson",
+  "source_note": "Same Sentinel-1D ascending relative-orbit 88 pass as the May baseline. Sentinel-2C was acquired seven days after the radar scene; closer Sentinel-2 dates were cloudy over one or more patches, while this crop is clear over all seven. OSM and WorldCover patches remain provisional."
+}

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import logging
 import os
@@ -21,7 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
 OUT = ROOT / "data/outputs"
 TMP = ROOT / "data/tmp"
-S1_ROOT = RAW / "cdse" / "S1D_IW_GRDH_1SDV_20260512T172210_20260512T172235_002754_004A63_AA09_COG.SAFE"
+DEFAULT_S1_NAME = "S1D_IW_GRDH_1SDV_20260512T172210_20260512T172235_002754_004A63_AA09_COG.SAFE"
+DEFAULT_S1_UUID = "d12f3501-a6d0-4be4-ac3d-96757e4c288e"
+DEFAULT_S1_ACQUIRED = "2026-05-12T17:22:10.615160Z"
 DEM = OUT / "srtm_egm96_dem_20m.tif"
 GRID_JSON = OUT / "grid.json"
 NODATA = -9999.0
@@ -34,7 +37,15 @@ def configured_grid() -> tuple[dict, Affine]:
     return grid, transform
 
 
-def write_horizontal_output(source_path: Path, destination: Path, transform: Affine, grid: dict, pol: str) -> None:
+def write_horizontal_output(
+    source_path: Path,
+    destination: Path,
+    transform: Affine,
+    grid: dict,
+    pol: str,
+    product_uuid: str,
+    acquired_utc: str,
+) -> None:
     width, height = grid["width"], grid["height"]
     data = np.full((height, width), NODATA, dtype=np.float32)
     with rasterio.open(source_path) as src:
@@ -80,8 +91,8 @@ def write_horizontal_output(source_path: Path, destination: Path, transform: Aff
         dst.update_tags(
             PROCESSOR="Sarsen",
             SARSEN_VERSION=sarsen.__version__,
-            PRODUCT_UUID="d12f3501-a6d0-4be4-ac3d-96757e4c288e",
-            ACQUISITION="2026-05-12T17:22:10.615160Z",
+            PRODUCT_UUID=product_uuid,
+            ACQUISITION=acquired_utc,
             POLARIZATION=pol,
             RTC="gamma-nought",
             GAMMA_METHOD="gamma_nearest",
@@ -92,9 +103,27 @@ def write_horizontal_output(source_path: Path, destination: Path, transform: Aff
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, help="Optional repeat-scene config; omitted for the original May 12 baseline.")
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    args = parser.parse_args()
     try:
-        OUT.mkdir(parents=True, exist_ok=True)
-        TMP.mkdir(parents=True, exist_ok=True)
+        if args.config:
+            config = json.loads(args.config.read_text(encoding="utf-8"))
+            scene = config["sentinel1"]
+            scene_name = scene["product_name"]
+            product_uuid = scene["product_uuid"]
+            acquired_utc = scene["acquired_utc"]
+            label = config["label"]
+        else:
+            scene_name = DEFAULT_S1_NAME
+            product_uuid = DEFAULT_S1_UUID
+            acquired_utc = DEFAULT_S1_ACQUIRED
+            label = "baseline"
+        output_dir = args.output_dir if args.output_dir.is_absolute() else ROOT / args.output_dir
+        temp_dir = TMP / label
+        output_dir.mkdir(parents=True, exist_ok=True)
+        temp_dir.mkdir(parents=True, exist_ok=True)
         # Keep PROJ's database and the downloaded OSGeo grid in one directory.
         proj_dir = Path(rasterio.__file__).parent / "proj_data"
         egm_grid = RAW / "dem" / "us_nga_egm96_15.tif"
@@ -107,14 +136,15 @@ def main() -> int:
         os.environ.setdefault("PROJ_NETWORK", "ON")
 
         grid, transform = configured_grid()
-        if not S1_ROOT.is_dir() or not DEM.is_file():
-            raise RuntimeError("Run fetch_inputs.py and prepare_reference.py before RTC processing.")
+        s1_root = RAW / "cdse" / scene_name
+        if not s1_root.is_dir() or not DEM.is_file():
+            raise RuntimeError("The Sentinel-1 repeat product or common DEM is missing.")
         for pol in ("VV", "VH"):
-            temp = TMP / f"sentinel1_{pol.lower()}_sarsen.tif"
-            final = OUT / f"sentinel1_{pol.lower()}_gamma0_rtc.tif"
+            temp = temp_dir / f"sentinel1_{pol.lower()}_sarsen.tif"
+            final = output_dir / f"sentinel1_{pol.lower()}_gamma0_rtc.tif"
             temp.unlink(missing_ok=True)
             product = Sentinel1SarProduct(
-                str(S1_ROOT),
+                str(s1_root),
                 measurement_group=f"IW/{pol}",
                 measurement_chunks=1024,
             )
@@ -131,9 +161,9 @@ def main() -> int:
                 radiometry_bound=128,
                 enable_dask_distributed=False,
             )
-            write_horizontal_output(temp, final, transform, grid, pol)
+            write_horizontal_output(temp, final, transform, grid, pol, product_uuid, acquired_utc)
             temp.unlink(missing_ok=True)
-        print("RTC complete: VV and VH gamma-nought rasters written to data/outputs/.")
+        print(f"RTC complete: VV and VH gamma-nought rasters written to {output_dir.relative_to(ROOT)}.")
         return 0
     except Exception as exc:
         print(f"RTC processing failed: {type(exc).__name__}: {exc}", file=sys.stderr)
