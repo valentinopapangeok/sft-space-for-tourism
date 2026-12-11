@@ -33,6 +33,12 @@ The saved radar change maps can be compared visually with interpreted evidence f
 
 See [`docs/archaeology_reference.md`](docs/archaeology_reference.md) for the paper citation, digitization method, caveats, and reproduction instructions. The overlay does not establish that radar changes are archaeological.
 
+We also compared saved VV/VH changes over 20 m cells touched by those traces, nearby cells, and the six provisional cropland patches:
+
+![Sentinel-1 time series over published interpretation traces, nearby cells, and provisional field controls](data/outputs/spatial_change/archaeology_radar_time_series.png)
+
+The groups follow broadly similar seasonal swings, so this short exploratory series does not show a radar pattern unique to the published traces. See [`docs/archaeology_reference.md`](docs/archaeology_reference.md) for the definitions, results, and limitations; this uses saved RTC rasters and does not rerun processing.
+
 ## Contents
 
 - `scripts/fetch_inputs.py` obtains only the required Sentinel-1 SAFE files and selected Sentinel-2 20 m bands from CDSE.
@@ -42,6 +48,7 @@ See [`docs/archaeology_reference.md`](docs/archaeology_reference.md) for the pap
 - `scripts/fetch_repeat_inputs.py`, `scripts/prepare_repeat_reference.py`, and `scripts/plot_trial_timeseries.py` support repeat acquisitions and multi-date visuals; the chart script reads existing summaries and crops and does not rerun RTC.
 - `scripts/plot_radar_spatial_change.py` derives start-to-end change and temporal-variability maps from the saved RTC rasters without rerunning processing.
 - `scripts/overlay_archaeology_reference.py` georeferences interpreted traces from a published archaeology map figure and overlays them on existing change rasters.
+- `scripts/analyze_archaeology_radar_timeseries.py` compares existing radar changes over trace-touched cells, nearby cells, and provisional controls.
 - `docs/reproduction.md` describes data sources, methods, credential handling, and rerunning the trial.
 - `data/outputs/` contains the compact derived rasters, repeat-date summaries, and visuals. Raw scenes and DEM inputs are excluded by `.gitignore`.
 

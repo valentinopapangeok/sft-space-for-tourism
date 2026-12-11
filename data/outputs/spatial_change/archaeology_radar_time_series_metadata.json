@@ -1,0 +1,164 @@
+{
+  "source_mask": "published_interpretation_fig14_mask.tif",
+  "radar_inputs": [
+    {
+      "date": "2026-05-12",
+      "vv": "data/outputs/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/sentinel1_vh_gamma0_rtc.tif"
+    },
+    {
+      "date": "2026-05-24",
+      "vv": "data/outputs/repeats/2026-05-24/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/repeats/2026-05-24/sentinel1_vh_gamma0_rtc.tif"
+    },
+    {
+      "date": "2026-06-05",
+      "vv": "data/outputs/repeats/2026-06-05/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/repeats/2026-06-05/sentinel1_vh_gamma0_rtc.tif"
+    },
+    {
+      "date": "2026-06-17",
+      "vv": "data/outputs/repeats/2026-06-17/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/repeats/2026-06-17/sentinel1_vh_gamma0_rtc.tif"
+    },
+    {
+      "date": "2026-07-11",
+      "vv": "data/outputs/repeats/2026-07-11/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/repeats/2026-07-11/sentinel1_vh_gamma0_rtc.tif"
+    },
+    {
+      "date": "2026-07-23",
+      "vv": "data/outputs/repeats/2026-07-23/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/repeats/2026-07-23/sentinel1_vh_gamma0_rtc.tif"
+    },
+    {
+      "date": "2026-08-04",
+      "vv": "data/outputs/repeats/2026-08-04/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/repeats/2026-08-04/sentinel1_vh_gamma0_rtc.tif"
+    },
+    {
+      "date": "2026-08-16",
+      "vv": "data/outputs/repeats/2026-08-16/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/repeats/2026-08-16/sentinel1_vh_gamma0_rtc.tif"
+    },
+    {
+      "date": "2026-08-28",
+      "vv": "data/outputs/repeats/2026-08-28/sentinel1_vv_gamma0_rtc.tif",
+      "vh": "data/outputs/repeats/2026-08-28/sentinel1_vh_gamma0_rtc.tif"
+    }
+  ],
+  "comparison": "For each radar cell, 10*log10(gamma0) on each date minus that cell's May 12 baseline value.",
+  "grid": {
+    "crs": "EPSG:32632",
+    "resolution_m": 20,
+    "shape": [
+      203,
+      203
+    ]
+  },
+  "groups": {
+    "published_traces": {
+      "definition": "Radar cells touched by the mean-resampled Figure 14 binary mask, restricted to fully covered Figure 14 cells; retain cells with at least 1% mask coverage.",
+      "mask_coverage_threshold": 0.01,
+      "radar_cells": 271
+    },
+    "nearby": {
+      "definition": "Figure 14-covered cells 40\u2013120 m from the center of a trace cell, excluding trace cells.",
+      "minimum_distance_m": 40,
+      "maximum_distance_m": 120,
+      "radar_cells": 422
+    },
+    "cropland_controls": {
+      "definition": "Median per provisional ESA WorldCover field patch; group spread is across patch medians.",
+      "patch_ids": [
+        "cropland_1",
+        "cropland_2",
+        "cropland_3",
+        "cropland_4",
+        "cropland_5",
+        "cropland_6"
+      ],
+      "valid_cells_by_date": {
+        "2026-05-12": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        },
+        "2026-05-24": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        },
+        "2026-06-05": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        },
+        "2026-06-17": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        },
+        "2026-07-11": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        },
+        "2026-07-23": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        },
+        "2026-08-04": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        },
+        "2026-08-16": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        },
+        "2026-08-28": {
+          "cropland_1": 25,
+          "cropland_2": 25,
+          "cropland_3": 25,
+          "cropland_4": 25,
+          "cropland_5": 25,
+          "cropland_6": 25
+        }
+      }
+    }
+  },
+  "limits": [
+    "The published traces are digitized approximately from a rasterized map figure, not supplied as source GIS.",
+    "Sentinel-1 cells are 20 m; a cell touching a trace still includes surrounding ground.",
+    "Nearby cells are local spatial context and cropland patches are remote provisional controls, not matched field truth.",
+    "Adjacent radar cells are spatially correlated; sample counts are not independent replicates.",
+    "Seasonal backscatter changes may reflect vegetation, moisture, farming, and other surface conditions. No formal significance test or archaeological detection claim is made."
+  ]
+}

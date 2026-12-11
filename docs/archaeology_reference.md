@@ -21,11 +21,27 @@ The traces were aligned to EPSG:32632 using the printed UTM grid values shown in
 
 The Figure 14 footprint partly covers the provisional OSM polygon, but the two outlines represent different things: the OSM geometry is an informal place/site outline, while the article traces are selected interpretations from its survey coverage. Neither should be used as ground truth for the other. The radar comparison spans seasons; backscatter can change with soil moisture, vegetation, farming, and other surface conditions. A visual overlap or lack of overlap is not evidence that a radar pattern is archaeological or non-archaeological.
 
+## Radar time-series comparison
+
+![Sentinel-1 time series over published interpretation traces, nearby cells, and provisional field controls](../data/outputs/spatial_change/archaeology_radar_time_series.png)
+
+To check whether the Sentinel-1 time series behaved differently near the interpreted evidence, the saved VV/VH RTC rasters were converted to dB and differenced cell-by-cell against the May 12 baseline. The chart summarizes those changes on all nine acquisition dates through August 28.
+
+- **Trace-touched cells:** the Figure 14 binary mask was averaged onto the 20 m radar grid. Cells with at least 1% mask coverage inside the figure footprint were included (271 cells). This threshold is an exploratory way to avoid counting isolated image-classification specks.
+- **Nearby cells:** cells inside the Figure 14 footprint, 40–120 m from the nearest trace-touched cell center, and not themselves trace-touched (422 cells).
+- **Cropland controls:** each of the six provisional WorldCover patches contributes one median per date (25 grid cells in each patch). The plotted middle range is across the six patch medians, so each patch has equal weight.
+
+At the August 28 endpoint, median VV change from May 12 was +3.23 dB in trace-touched cells, +1.68 dB nearby, and +1.98 dB across the cropland patch medians. Their middle 50% ranges overlap substantially. For VH, the corresponding medians were −2.71, −3.74, and −4.30 dB, also with overlapping ranges. All groups show broadly similar seasonal movement, including a VV increase around July 11 followed by a decline. This small, single-season comparison does not show a radar pattern unique to the interpreted evidence.
+
+These are descriptive summaries, not a significance test. Neighboring 20 m radar cells are spatially related, and a trace-touched cell still contains mostly surrounding ground. The trace mask itself comes from approximate digitization of a publication figure. The six cropland patches are provisional and are not matched ground-truth controls. Treat the chart as a screening view that can guide follow-up with author GIS, better surveyed archaeology, longer time series, or field data.
+
 ## Outputs
 
 - `data/outputs/spatial_change/archaeology_reference_overlay.png` — overview and VV/VH close-ups.
 - `data/outputs/spatial_change/published_interpretation_fig14_mask.tif` — approximate EPSG:32632 raster mask; 1 is classified red trace, 0 is no classified red trace, and 255 is NoData.
 - `data/outputs/spatial_change/archaeology_reference_metadata.json` — citation, tick values, transformation, pixel count, and caveats.
+- `data/outputs/spatial_change/archaeology_radar_time_series.png` — VV/VH seasonal radar comparison.
+- `data/outputs/spatial_change/archaeology_radar_time_series.csv` and `archaeology_radar_time_series_metadata.json` — group summaries, definitions, and limitations.
 
 ## Recreate from the open article
 
@@ -43,3 +59,11 @@ Use the extracted JPEG named by `pdfimages` as `--figure-image`. It must be the 
 ```
 
 The script reads the already-saved VV/VH change rasters and provisional patch GeoJSON. It does not download data or rerun Sentinel-1 processing. It writes the three outputs listed above.
+
+Rebuild the time-series comparison from the saved nine-date RTC rasters and the georeferenced Figure 14 mask with:
+
+```bash
+.venv/bin/python scripts/analyze_archaeology_radar_timeseries.py
+```
+
+This analysis also uses only saved outputs; it does not fetch scenes or rerun RTC.
