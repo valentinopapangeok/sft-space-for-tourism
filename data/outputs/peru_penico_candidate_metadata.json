@@ -1,0 +1,52 @@
+{
+  "candidate": "Peñico, Supe Valley, Peru",
+  "reference_point_wgs84": {
+    "longitude": -77.436013,
+    "latitude": -10.934319,
+    "source": "Official Caral Archaeological Zone map link"
+  },
+  "sentinel1_pair": [
+    {
+      "date_utc": "2016-12-16T10:46:32Z",
+      "platform": "Sentinel-1B",
+      "relative_orbit": 69,
+      "flight_direction": "DESCENDING",
+      "product": "OPERA_L2_RTC-S1_T069-147202-IW2_20161216T104632Z_20250928T111626Z_S1B_30_v1.0",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "resolution_m": 30,
+      "source": "ASF DAAC Search API / OPERA RTC-S1",
+      "browse_url": "https://cumulus.asf.earthdatacloud.nasa.gov/BROWSE/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T069-147202-IW2_20161216T104632Z_20250928T111626Z_S1B_30_v1.0/OPERA_L2_RTC-S1_T069-147202-IW2_20161216T104632Z_20250928T111626Z_S1B_30_v1.0_BROWSE.png",
+      "footprint_wkt": "POLYGON ((-77.38515 -10.85605, -78.20474 -10.66913, -78.24324 -10.83495, -77.42316 -11.02212, -77.38515 -10.85605))"
+    },
+    {
+      "date_utc": "2025-12-17T10:46:38Z",
+      "platform": "Sentinel-1C",
+      "relative_orbit": 69,
+      "flight_direction": "DESCENDING",
+      "product": "OPERA_L2_RTC-S1_T069-147202-IW2_20251217T104638Z_20251217T143450Z_S1C_30_v1.0",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "resolution_m": 30,
+      "source": "ASF DAAC Search API / OPERA RTC-S1",
+      "browse_url": "https://cumulus.asf.earthdatacloud.nasa.gov/BROWSE/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T069-147202-IW2_20251217T104638Z_20251217T143450Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T069-147202-IW2_20251217T104638Z_20251217T143450Z_S1C_30_v1.0_BROWSE.png",
+      "footprint_wkt": "POLYGON ((-77.35756 -10.86105, -78.16495 -10.67705, -78.20345 -10.84301, -77.37845 -11.03116, -77.35756 -10.86105))"
+    }
+  ],
+  "archaeology_timing": {
+    "reported": "The Caral Archaeological Zone said in July 2025 that investigations and conservation at Peñico had taken eight years before the public opening.",
+    "limitation": "This does not establish exact excavation start/end dates. Official 2017 records show project activity; neither fact proves an archaeological cause for radar differences.",
+    "source": "https://www.gob.pe/institucion/caral/noticias/1203647-penico-la-nueva-joya-arqueologica-de-los-valles-de-supe-y-huaura-abre-sus-puertas-al-peru-y-al-mundo"
+  },
+  "visual_limitations": [
+    "Full-tile ASF browse images only; individual scene display stretches",
+    "No quantitative pixel differencing performed",
+    "No OSM site boundary found in the initial check; marker is a reference point, not a site outline",
+    "Sensor platform differs between dates (Sentinel-1B and Sentinel-1C)"
+  ],
+  "generated_artifact": "data/outputs/peru_penico_radar_candidate.png"
+}
