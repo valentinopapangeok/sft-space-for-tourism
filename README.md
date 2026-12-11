@@ -19,6 +19,12 @@ Eight later Sentinel-1D scenes from the same ascending relative orbit 88 pass ex
 
 See [`docs/repeat_analysis.md`](docs/repeat_analysis.md) for scene provenance, date offsets, local cloud checks, simple findings, and chart reproduction instructions.
 
+The saved RTC rasters also support a pixel-wise spatial comparison of start-to-end change and nine-date variability:
+
+![Spatial Sentinel-1 change and variability with provisional OSM and WorldCover overlays](data/outputs/spatial_change/spatial_change_maps.png)
+
+See [`docs/spatial_change.md`](docs/spatial_change.md) for map definitions, limits, and reproduction details. The map display is lightly smoothed to make broader patterns easier to see; the exported GeoTIFFs retain unfiltered values.
+
 ## Contents
 
 - `scripts/fetch_inputs.py` obtains only the required Sentinel-1 SAFE files and selected Sentinel-2 20 m bands from CDSE.
@@ -26,6 +32,7 @@ See [`docs/repeat_analysis.md`](docs/repeat_analysis.md) for scene provenance, d
 - `scripts/process_rtc.py` calls the Sarsen Python API for VV and VH gamma-nought RTC on the common grid.
 - `scripts/summarize.py` writes patch summaries and a quicklook for the baseline or a configured repeat date.
 - `scripts/fetch_repeat_inputs.py`, `scripts/prepare_repeat_reference.py`, and `scripts/plot_trial_timeseries.py` support repeat acquisitions and multi-date visuals; the chart script reads existing summaries and crops and does not rerun RTC.
+- `scripts/plot_radar_spatial_change.py` derives start-to-end change and temporal-variability maps from the saved RTC rasters without rerunning processing.
 - `docs/reproduction.md` describes data sources, methods, credential handling, and rerunning the trial.
 - `data/outputs/` contains the compact derived rasters, repeat-date summaries, and visuals. Raw scenes and DEM inputs are excluded by `.gitignore`.
 

@@ -1,0 +1,25 @@
+{
+  "title": "Pixel-wise Sentinel-1 gamma-nought seasonal change and variability",
+  "baseline_date": "2026-05-12",
+  "end_date": "2026-08-28",
+  "acquisitions": [
+    "2026-05-12",
+    "2026-05-24",
+    "2026-06-05",
+    "2026-06-17",
+    "2026-07-11",
+    "2026-07-23",
+    "2026-08-04",
+    "2026-08-16",
+    "2026-08-28"
+  ],
+  "crs": "EPSG:32632",
+  "grid": {
+    "width": 203,
+    "height": 203,
+    "resolution_m": 20
+  },
+  "map_display_filter": "3x3 pixel median filter; exported GeoTIFFs and CSV statistics are unfiltered",
+  "patches": "OSM way 231034663 and ESA WorldCover 2021 v200 class-40 controls; all provisional",
+  "interpretation_note": "Pixel-wise differences may include residual registration, speckle, and surface moisture or vegetation changes; not evidence of archaeology."
+}
