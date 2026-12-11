@@ -25,6 +25,14 @@ The saved RTC rasters also support a pixel-wise spatial comparison of start-to-e
 
 See [`docs/spatial_change.md`](docs/spatial_change.md) for map definitions, limits, and reproduction details. The map display is lightly smoothed to make broader patterns easier to see; the exported GeoTIFFs retain unfiltered values.
 
+## Archaeological reference overlay
+
+The saved radar change maps can be compared visually with interpreted evidence from a published Augusta Bagiennorum study. This independent reference was digitized approximately from the paper's Figure 14 and aligned using its printed UTM grid; it is a rasterized publication figure, not an author-provided GIS dataset. The OSM way remains a provisional site outline.
+
+![Published archaeological interpretation over Sentinel-1 VV and VH change maps](data/outputs/spatial_change/archaeology_reference_overlay.png)
+
+See [`docs/archaeology_reference.md`](docs/archaeology_reference.md) for the paper citation, digitization method, caveats, and reproduction instructions. The overlay does not establish that radar changes are archaeological.
+
 ## Contents
 
 - `scripts/fetch_inputs.py` obtains only the required Sentinel-1 SAFE files and selected Sentinel-2 20 m bands from CDSE.
@@ -33,6 +41,7 @@ See [`docs/spatial_change.md`](docs/spatial_change.md) for map definitions, limi
 - `scripts/summarize.py` writes patch summaries and a quicklook for the baseline or a configured repeat date.
 - `scripts/fetch_repeat_inputs.py`, `scripts/prepare_repeat_reference.py`, and `scripts/plot_trial_timeseries.py` support repeat acquisitions and multi-date visuals; the chart script reads existing summaries and crops and does not rerun RTC.
 - `scripts/plot_radar_spatial_change.py` derives start-to-end change and temporal-variability maps from the saved RTC rasters without rerunning processing.
+- `scripts/overlay_archaeology_reference.py` georeferences interpreted traces from a published archaeology map figure and overlays them on existing change rasters.
 - `docs/reproduction.md` describes data sources, methods, credential handling, and rerunning the trial.
 - `data/outputs/` contains the compact derived rasters, repeat-date summaries, and visuals. Raw scenes and DEM inputs are excluded by `.gitignore`.
 

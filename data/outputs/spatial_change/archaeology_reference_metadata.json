@@ -1,0 +1,51 @@
+{
+  "source": {
+    "citation": "Vergnano, A., de Vingo, P., Rosso, G., Ugg\u00e8, S., & Comina, C. (2025). Integration of satellite and aerial images with multichannel GPR surveys in the archaeological area of Augusta Bagiennorum for an improved description of the urban setting. Journal of Applied Geophysics, 232, 105579.",
+    "doi": "https://doi.org/10.1016/j.jappgeo.2024.105579",
+    "open_repository": "https://hdl.handle.net/2318/2067470",
+    "license": "CC BY, as stated in the article",
+    "source_figure": "Figure 14: interpreted archaeological evidence from aerial-image interpretation and GPR over a city-plan map."
+  },
+  "digitization": {
+    "input_image": "fig-000.jpg",
+    "method": "Red-hue classification of the interpreted-evidence overlay in Figure 14.",
+    "red_pixels": 18235,
+    "pixel_size_m": [
+      0.504413522913042,
+      0.5050505050487704
+    ],
+    "crs": "EPSG:32632",
+    "utm_tick_pixels": {
+      "easting": [
+        30,
+        427,
+        823,
+        1220,
+        1616
+      ],
+      "northing": [
+        366,
+        762
+      ]
+    },
+    "utm_tick_values_m": {
+      "easting": [
+        408400,
+        408600,
+        408800,
+        409000,
+        409200
+      ],
+      "northing": [
+        4934800,
+        4934600
+      ]
+    },
+    "caveat": "This is a rasterized digitization of a publication figure, not an author-provided GIS layer. Its accuracy is limited by the source figure and its georeferencing. The article reports possible error in the earlier city plan and aerial-image registration."
+  },
+  "radar_background": {
+    "source": "Existing Sarsen 0.9.6 Sentinel-1D gamma-nought RTC products",
+    "comparison": "2026-08-28 minus 2026-05-12 VV/VH in dB",
+    "display_filter": "3x3-pixel median filter on radar background for display only"
+  }
+}
